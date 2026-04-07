@@ -82,6 +82,7 @@ export const BARS = [
   // ── STEVENSVILLE ────────────────────────────────────────────────────────────
   { name: "Grande Mere Inn",      address: "5800 Red Arrow Hwy",         cat: "Seafood",       price: 15, x:  4.3, y:  4.5, subarea: "Stevensville" },
   { name: "Tosi's",              address: "4337 Ridge Rd",               cat: "Italian",       price: 13, x:  3.6, y:  4.0, subarea: "Stevensville" },
+  { name: "Watermark",           address: "5800 Red Arrow Hwy",          cat: "American",      price: 12, x:  2.8, y:  3.2, subarea: "Stevensville" },
   { name: "Coach's BBQ",         address: "5000 Red Arrow Hwy",          cat: "BBQ",           price: 9,  x: -0.2, y:  2.6, subarea: "Stevensville" },
   { name: "Portside Bar",        address: "2528 W Glenlord Rd",          cat: "Bar & Pub",     price: 6,  x: -2.4, y: -0.8, subarea: "Stevensville" },
 
@@ -131,7 +132,7 @@ export const BARS = [
 
   // ── DECATUR ─────────────────────────────────────────────────────────────────
   { name: "Paw Paw Brewing",    address: "916 E Michigan Ave",           cat: "Brewery",       price: 8,  x:  0.4, y:  1.2, subarea: "Decatur" },
-  { name: "The Rustic Tap",     address: "102 S Phelps St",              cat: "Bar & Pub",     price: 4,  x: -4.2, y: -3.0, subarea: "Decatur" },
+  { name: "Decatur Tap",          address: "102 S Phelps St",              cat: "Bar & Pub",     price: 4,  x: -4.2, y: -3.0, subarea: "Decatur" },
   { name: "Decatur Bowl & Bar", address: "227 N Phelps St",              cat: "Bar & Pub",     price: 5,  x: -3.0, y: -2.4, subarea: "Decatur" },
   { name: "Mac's Tavern",       address: "115 W Michigan Ave",           cat: "Bar & Pub",     price: 4,  x: -4.0, y: -3.4, subarea: "Decatur" },
   { name: "Wellers Brewing",    address: "455 N Broadway",               cat: "Brewery",       price: 8,  x:  0.8, y:  0.6, subarea: "Decatur" },

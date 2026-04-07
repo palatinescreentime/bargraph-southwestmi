@@ -221,9 +221,9 @@ export default function BarGraph({ city, bars: ALL_BARS, categories: CATEGORIES 
 
       {/* TITLE */}
       <div className="fade-up" style={{ display:"flex", alignItems:"center", gap:12, marginBottom:4, flexWrap:"wrap", justifyContent:"center" }}>
-        <div style={{ fontFamily:"'Impact','Arial Black',sans-serif", fontSize:"clamp(28px,7vw,56px)", letterSpacing:"0.06em", color:T.titleColor, transition:"color 0.3s" }}>
+        <a href="https://bargraph.city" style={{ fontFamily:"'Impact','Arial Black',sans-serif", fontSize:"clamp(28px,7vw,56px)", letterSpacing:"0.06em", color:T.titleColor, transition:"color 0.3s", textDecoration:"none" }}>
           THE <span style={{ color:"#4ab8e8" }}>BAR</span> GRAPH
-        </div>
+        </a>
         <button className="mode-btn" onClick={() => setDark(d => !d)}
           style={{ borderColor: dark?"#444":"#bbb", color: dark?"#888":"#666" }}>
           {dark ? "☀" : "☾"}
@@ -317,7 +317,7 @@ export default function BarGraph({ city, bars: ALL_BARS, categories: CATEGORIES 
 
           {/* Dimmed dots */}
           {dimmedBars.map(bar => (
-            <circle key={"dim-"+bar.name}
+            <circle key={`dim-${bar.subarea ?? ""}-${bar.name}`}
               cx={toSvgX(bar.x)} cy={toSvgY(bar.y)} r={radius(bar.price)}
               fill={T.dimDot} opacity={0.55}/>
           ))}
@@ -326,10 +326,11 @@ export default function BarGraph({ city, bars: ALL_BARS, categories: CATEGORIES 
           {visibleBars.map((bar, i) => {
             const sx   = toSvgX(bar.x), sy = toSvgY(bar.y), r = radius(bar.price);
             const col  = CATEGORIES[bar.cat].color;
-            const isH  = (hovered?.name === bar.name) || (selected?.name === bar.name);
+            const barKey = `${bar.subarea ?? ""}-${bar.name}`;
+            const isH  = (hovered?.name === bar.name && hovered?.subarea === bar.subarea) || (selected?.name === bar.name && selected?.subarea === bar.subarea);
             const showLabel = anyFilterOn || isH;
             return (
-              <g key={bar.name}
+              <g key={barKey}
                 className="bubble bubble-pop"
                 style={{ transformOrigin:`${sx}px ${sy}px`, animationDelay:`${i*0.032}s` }}
                 onMouseEnter={() => !isMobile && setHovered(bar)}
